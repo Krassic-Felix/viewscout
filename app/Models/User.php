@@ -23,6 +23,7 @@ use Illuminate\Support\Carbon;
  * @property string|null $remember_token
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
+ * @property-read Agent|null $agent
  */
 #[Fillable(['name', 'email', 'password', 'role'])]
 #[Hidden(['password', 'remember_token'])]
@@ -75,17 +76,38 @@ class User extends Authenticatable
 
 
     /**
-     * Check if user is an agent and is active
+     * Check if current user is an agent and is active
+     * 
+     * step1: Check if user is not an agent by calling isAgent()
+     * 
+     * step2: Create an agent variable and assign it the agent() method, 
+     * this means it now holds all the properties and database columnsavailable on the agents model
+     * 
+     * step3: check if the status of agent is active or not
+     * 
+     * step4: Return the subscription status of the agent
      */
-    // public function hasActiveAgentProfile(): bool
-    // {
-    //     if(! $this->isAgent()){
-    //         return false;
-    //     }
+    public function hasActiveAgentProfile(): bool
+    {
+        /**
+         * Check is user is not an agent break execution
+         */
+        if(! $this->isAgent()){
+            return false;
+        }
 
-    //     $agent = $this->agent();
+        /**
+         * In case the user is an agent, assign the agent method to $agent variable to gain access to attributes, methods and properties on the user model
+         */
+        $agent = $this->agent;
 
+        /**
+         * Check is the agent is active or not
+         */
+        if(! $agent || ! $agent->is_active){
+            return false;
+        }
 
-
-    // }
+        return $agent->subscription_expires_at === null || $agent->subscription_expires_at->isFuture();
+    }
 }
