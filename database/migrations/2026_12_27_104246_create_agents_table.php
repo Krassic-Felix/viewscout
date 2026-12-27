@@ -13,11 +13,15 @@ return new class extends Migration
     {
         Schema::create('agents', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->nullable()->constrained('users')->cascadeOnDelete();
+            $table->foreignId('user_id')
+                ->nullable()
+                ->unique()
+                ->constrained('users')
+                ->nullOnDelete();
             $table->string('full_name');
             $table->string('whatsapp_number')->unique();
             $table->string('email')->nullable();
-            $table->string('qualifications')->nullable();
+            $table->string('qualification')->nullable();
             $table->boolean('is_active')->default(true);
             $table->timestamp('subscription_expires_at')->nullable();
             $table->timestamps();
