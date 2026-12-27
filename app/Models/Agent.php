@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Database\Factories\AgentFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -9,15 +10,15 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable([
     'user_id', 'full_name',
-    'whatsapp_number', 
-    'email', 
-    'qualification', 
-    'is_active', 
-    'subscription_expires_at'
+    'whatsapp_number',
+    'email',
+    'qualification',
+    'is_active',
+    'subscription_expires_at',
 ])]
 class Agent extends Model
 {
-    /** @use HasFactory<\Database\Factories\AgentFactory> */
+    /** @use HasFactory<AgentFactory> */
     use HasFactory;
 
     /**
@@ -41,7 +42,7 @@ class Agent extends Model
 
     public function isCurrentlyActive(): bool
     {
-        if (! $this->is_active){
+        if (! $this->is_active) {
             return false;
         }
 
