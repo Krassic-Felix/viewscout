@@ -9,6 +9,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
@@ -43,4 +44,48 @@ class User extends Authenticatable
             'role' => UserRole::class,
         ];
     }
+    
+    
+    /**
+     * Eloquent relationships
+     */
+    public function agent(): HasOne
+    {
+        return $this->hasOne(Agent::class);
+    }
+
+    
+    /**
+     * Check user role
+     */
+    public function isAdmin(): bool
+    {
+        return $this->role === UserRole::ADMIN;
+    }
+
+    public function isAgent(): bool
+    {
+        return $this->role === UserRole::AGENT;
+    }
+
+    public function isClient(): bool
+    {
+        return $this->role === UserRole::CLIENT;
+    }
+
+
+    /**
+     * Check if user is an agent and is active
+     */
+    // public function hasActiveAgentProfile(): bool
+    // {
+    //     if(! $this->isAgent()){
+    //         return false;
+    //     }
+
+    //     $agent = $this->agent();
+
+
+
+    // }
 }
