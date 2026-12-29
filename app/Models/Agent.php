@@ -8,13 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable([
-    'user_id', 'full_name',
-    'whatsapp_number',
-    'email',
-    'qualification',
-    'is_active',
-    'subscription_expires_at',
+#[Fillable(['user_id', 'full_name', 'whatsapp_number', 'email', 'qualification', 'is_active', 'subscription_expires_at'
 ])]
 class Agent extends Model
 {
@@ -46,6 +40,6 @@ class Agent extends Model
             return false;
         }
 
-        return $this->subscription_expires_at === null || $this->subscription_expires_at->isFuture();
+        return $this->subscription_expires_at == null || $this->subscription_expires_at->isFuture();
     }
 }
